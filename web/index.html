@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediTrack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MediTrack</h1>
+    <p>Hospital equipment calibration and breakdown tracker</p>
+  </header>
+  <main>
+    <form id="addForm">
+      <h2>Add equipment</h2>
+      <label>Name <input name="name" required></label>
+      <label>Department <input name="dept" required></label>
+      <label>Last calibrated <input name="lastService" type="date" required></label>
+      <label>Calibrate every (days) <input name="interval" type="number" min="1" value="180" required></label>
+      <label class="check"><input name="critical" type="checkbox"> Life-support equipment</label>
+      <button>Add equipment</button>
+    </form>
+    <section>
+      <h2>Attend in this order</h2>
+      <input id="search" type="search" placeholder="Search name or department" aria-label="Search">
+      <p id="message" role="status"></p>
+      <ul id="list"></ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
