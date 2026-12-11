@@ -48,11 +48,16 @@ public class MediTrackServer {
 
     public static void main(String[] args) throws IOException {
         load();
-        HttpServer server = HttpServer.create(new InetSocketAddress("localhost", 8080), 0);
+        // A hosting service sets PORT; on your own laptop it stays private on 8080
+        String port = System.getenv("PORT");
+        InetSocketAddress address = port == null
+                ? new InetSocketAddress("localhost", 8080)
+                : new InetSocketAddress("0.0.0.0", Integer.parseInt(port));
+        HttpServer server = HttpServer.create(address, 0);
         server.createContext("/api/", MediTrackServer::api);
         server.createContext("/", MediTrackServer::files);
         server.start();
-        System.out.println("MediTrack running at http://localhost:8080");
+        System.out.println("MediTrack running on port " + address.getPort());
     }
 
     static void api(HttpExchange ex) throws IOException {
