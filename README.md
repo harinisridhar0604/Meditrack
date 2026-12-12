@@ -2,6 +2,9 @@
 
 Hospital equipment calibration and breakdown tracker.
 
+**Live demo:** https://meditrack-0u3q.onrender.com/
+(Free hosting, so the first load can take about a minute.)
+
 ## Problem
 Missed calibration and slow breakdown follow-up can put patients at risk.
 MediTrack shows which equipment needs attention first.
@@ -20,15 +23,16 @@ MediTrack shows which equipment needs attention first.
 - Life-support equipment: total is doubled
 
 ## Tech
-HTML, CSS, JavaScript, Java (built-in HttpServer, no libraries). Data is saved in `data.tsv`.
+HTML, CSS, JavaScript, Java (built-in HttpServer, no libraries).
+Data is saved in `data.tsv`. Deployed on Render using Docker.
 
-## Run (JDK 17 or later)
+## Run it on your own computer (optional, JDK 17 or later)
 Run these from the project folder:
 
     javac -d out src/MediTrackServer.java
     java -cp out MediTrackServer
 
-Open http://localhost:8080
+Then open the address printed in the terminal.
 
 This is a learning project and the sample data is made up.
 
